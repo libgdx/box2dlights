@@ -25,10 +25,10 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
       - name: Upload all output libs
-        uses: actions/upload-artifact@v3.0.0
+        uses: actions/upload-artifact@v6
         with:
           name: output-libs
-          path: "*/build/libs"
+          path: build/libs
 
       - name: Snapshot build deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository_owner == 'libgdx'
